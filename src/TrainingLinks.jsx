@@ -1,6 +1,3 @@
-import { useEffect } from "react";
-import AOS from "aos";
-import "aos/dist/aos.css";
 import {
   Grid,
   HardDrive,
@@ -12,9 +9,6 @@ import {
 } from "lucide-react";
 
 export default function TrainingLinks({ theme = 'dark' }) {
-  useEffect(() => {
-    AOS.init({ duration: 800, easing: "ease-out-quart" });
-  }, []);
 
   const isDark = theme === 'dark';
 
@@ -129,8 +123,16 @@ export default function TrainingLinks({ theme = 'dark' }) {
       icon: Grid,
       title: 'Excel',
       links: [
-        { name: 'Excel Advanced Formulas', source: 'Udemy' },
-        { name: 'Data Analysis with Excel', source: 'Udemy' }
+        { 
+          name: 'Excel Advanced Formulas', 
+          source: 'Udemy',
+          url: 'https://www.udemy.com/share/101ZaY3@jiPy0cot-C8XJNEex5dImwyViExrO2IYoh0I_DoJANoxbc9b_SflhtS8uMU2WutW-g==/'
+        },
+        { 
+          name: 'Data Analysis with Excel', 
+          source: 'Udemy',
+          url: 'https://www.udemy.com/share/103dMQ3@MaES0tvaHvjQQUL5FZL4q0qjsr7Ezr33qdyJCTdtxf3_y4327xJVxZraZr2sjEj9tQ==/'
+        }
       ]
     },
     {
@@ -138,7 +140,16 @@ export default function TrainingLinks({ theme = 'dark' }) {
       icon: HardDrive,
       title: 'Power Query',
       links: [
-        { name: 'Power Query for Data Transformation', source: 'Udemy' }
+        { 
+          name: 'Excel Power Query: Get & Transform', 
+          source: 'LinkedIn Learning',
+          url: 'https://www.linkedin.com/learning/excel-power-query-get-transform-2'
+        },
+        { 
+          name: 'Power Query for Data Transformation', 
+          source: 'Udemy',
+          url: 'https://www.udemy.com/share/101ZP43@rcgt6IxXHPq-Nw3jn3mGAkyWRnDvvCoMgLRbPltGGMY2SbppZiodB3Bwcr_0Z7YZJg==/'
+        }
       ]
     },
     {
@@ -146,7 +157,11 @@ export default function TrainingLinks({ theme = 'dark' }) {
       icon: BarChart2,
       title: 'Statistics',
       links: [
-        { name: 'Probability & Statistics for Actuaries', source: 'Udemy' }
+        { 
+          name: 'Probability & Statistics for Actuaries', 
+          source: 'Udemy',
+          url: 'https://www.udemy.com/share/101WMA3@CFBwrqv-bP1OV_1vHzHftVaBK6zLHLKpmX0wVayPclnf9sjMrAZKiLLCdWOSuJ4meQ==/'
+        }
       ]
     },
     {
@@ -154,7 +169,11 @@ export default function TrainingLinks({ theme = 'dark' }) {
       icon: Code,
       title: 'VBA',
       links: [
-        { name: 'Excel VBA Automation', source: 'Udemy' }
+        { 
+          name: 'Excel VBA Automation', 
+          source: 'Udemy',
+          url: 'https://www.udemy.com/share/101WHe3@Z9eAS7b-9hBQxcmAXCn3sSVp2vinmCZwhELgB8CC7iQaXyWNqTM0H57UkBXSgsLGEw==/'
+        }
       ]
     },
     {
@@ -171,6 +190,18 @@ export default function TrainingLinks({ theme = 'dark' }) {
       title: 'SQL',
       links: [
         { name: 'SQL for Data Analysis', source: 'Udemy' }
+      ]
+    },
+    {
+      theme: 'blue',
+      icon: Database,
+      title: 'DataCamp',
+      links: [
+        { 
+          name: 'DataCamp Learning Platform', 
+          source: 'DataCamp',
+          url: 'https://www.datacamp.com/'
+        }
       ]
     }
   ];
@@ -201,7 +232,7 @@ export default function TrainingLinks({ theme = 'dark' }) {
       </div>
 
       {/* Header */}
-      <div className="text-center mb-12" data-aos="fade-down">
+      <div className="text-center mb-12">
         <h1 
           className="text-4xl md:text-5xl font-bold mb-3 bg-clip-text text-transparent"
           style={{ backgroundImage: currentColors.title }}
@@ -231,8 +262,6 @@ export default function TrainingLinks({ theme = 'dark' }) {
                 border: `1px solid ${themeColors.cardBorder}`,
                 boxShadow: `0 8px 32px ${themeColors.cardShadow}`
               }}
-              data-aos="zoom-in"
-              data-aos-delay={index * 100}
             >
               {/* Category Header */}
               <div 
@@ -261,7 +290,9 @@ export default function TrainingLinks({ theme = 'dark' }) {
                 {category.links.map((link, linkIndex) => (
                   <li key={linkIndex}>
                     <a
-                      href="#"
+                      href={link.url || '#'}
+                      target="_blank"
+                      rel="noopener noreferrer"
                       className="flex items-center justify-between p-3 rounded-lg transition-all duration-200 group"
                       style={{
                         background: themeColors.linkBg,
